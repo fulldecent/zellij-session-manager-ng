@@ -6,7 +6,7 @@ A window for the sessions on this machine. Attach to a running session, resurrec
 
 ![Session list](screenshot.svg)
 
-This is a [Zellij](https://zellij.dev/) plugin and supports Zellij 0.45 or newer.
+This is a [Zellij](https://zellij.dev/) plugin and supports Zellij 0.46 or newer.
 
 ## Try it out
 
