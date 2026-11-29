@@ -57,7 +57,7 @@ pub fn paint_list(
     let mut y = 0usize;
     if let Some(notice) = view.notice {
         if y < rows.saturating_sub(footer) {
-            overlay.push((Text::new(notice).color_range(3, ..), 0, y));
+            overlay.push((Text::from(notice).color_range(3, ..), 0, y));
             put(&mut lines, y, clear_line());
             y += 1;
         }
@@ -66,7 +66,7 @@ pub fn paint_list(
         let prompt = "Find: ";
         let typed: String = view.query.chars().take(view.cursor).collect();
         let cursor_x = UnicodeWidthStr::width(prompt) + UnicodeWidthStr::width(typed.as_str());
-        let find = Text::new(format!("{prompt}{}_", view.query))
+        let find = Text::from(format!("{prompt}{}_", view.query))
             .color_range(2, 0..prompt.len())
             .color_range(1, prompt.len()..);
         overlay.push((find, 0, y));
@@ -273,16 +273,16 @@ fn place_bars(
 }
 
 fn session_row(session: &Session, hits: &[usize], selected: bool) -> Vec<Text> {
-    let mut name = Text::new(session.name.clone()).color_range(1, ..);
+    let mut name = Text::from(session.name.clone()).color_range(1, ..);
     if !hits.is_empty() {
         name = name.color_indices(3, hits.to_vec());
     }
     let (details_text, ranges) = session_details(session);
-    let mut details = Text::new(details_text);
+    let mut details = Text::from(details_text);
     for range in ranges {
         details = details.color_range(2, range);
     }
-    let tag = Text::new(session_tag(session)).color_range(0, ..);
+    let tag = Text::from(session_tag(session)).color_range(0, ..);
     if selected {
         vec![name.selected(), details.selected(), tag.selected()]
     } else {
