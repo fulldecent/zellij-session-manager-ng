@@ -1,5 +1,32 @@
 # Changelog
 
+## [1.0.0](https://github.com/fulldecent/zellij-session-manager-ng/compare/v0.1.0...v1.0.0) (2026-12-02)
+
+
+### Features
+
+* attest the download URL and the latest manifest ([a74693c](https://github.com/fulldecent/zellij-session-manager-ng/commit/a74693cb63a116e0b70f6a1c481f80acd880f349))
+* paint hover from the theme ribbon ([c94a727](https://github.com/fulldecent/zellij-session-manager-ng/commit/c94a727ca9a74258a40acf025208a0dbea1fad8e))
+* paint hover from the theme ribbon ([1b1d154](https://github.com/fulldecent/zellij-session-manager-ng/commit/1b1d15479ad216a7edc590182bb508a6f619cc27))
+
+
+### Bug Fixes
+
+* guard draft recovery against the wrong release ([70efd1f](https://github.com/fulldecent/zellij-session-manager-ng/commit/70efd1fbc88159df1973caba9a090dc52435f4da))
+* make the latest reference a valid resource descriptor ([a088569](https://github.com/fulldecent/zellij-session-manager-ng/commit/a08856947b5928fd838390357dcd1dd39ed63914))
+* page through stored bundles and keep a valid draft ([c46df2b](https://github.com/fulldecent/zellij-session-manager-ng/commit/c46df2b96877679306d1ad3100a5da2f113027dc))
+* publish a recovered draft on the verified commit ([6006b45](https://github.com/fulldecent/zellij-session-manager-ng/commit/6006b455e4c1fc322654c7d06c1905779ba32052))
+* publish a verified draft and delete a broken one ([003a539](https://github.com/fulldecent/zellij-session-manager-ng/commit/003a5393e943af1abb982a1db27af3356b60c929))
+* publish the release before storing its attestations ([28cc74c](https://github.com/fulldecent/zellij-session-manager-ng/commit/28cc74c76708baf6ae7d952aa8db95de1a96cafa))
+* recover a draft before its tag exists ([e4870dd](https://github.com/fulldecent/zellij-session-manager-ng/commit/e4870dd4bb9efd8148a49a4bffb4dd42b212c16b))
+* require the stored attestation to match the local bundle ([4c53c5e](https://github.com/fulldecent/zellij-session-manager-ng/commit/4c53c5e7349786a0c545d27e0148f5fc3c4b698d))
+* resume attestation upload from the published sidecar ([997182b](https://github.com/fulldecent/zellij-session-manager-ng/commit/997182b76b1a0f4a88b9ab7668f0687058300a9e))
+
+
+### Miscellaneous Chores
+
+* set the next release to 1.0.0 ([2ba852b](https://github.com/fulldecent/zellij-session-manager-ng/commit/2ba852bf9d77bc3d48dcadda85854c8025e3f61a))
+
 ## [0.1.0](https://github.com/fulldecent/zellij-session-manager-ng/compare/v0.0.0...v0.1.0) (2026-11-25)
 
 
