@@ -1,10 +1,28 @@
-# ModeUpdate supplies the session theme. The first frame is Find, before permission.
+# Grant the two permissions, then ModeUpdate for the session theme.
+# Without the grant, the first row is the permission notice.
+# session_update fills the list: the current session, another running session,
+# and one saved session.
 name: screenshot
 plugin: ../target/wasm32-wasip1/release/plugin.wasm
+world:
+  current: demo
+  sessions:
+    - demo
+    - work
+  resurrectable:
+    - old-work
 geometry:
   rows: 18
   cols: 72
 steps:
+  - action: grant_permissions
   - action: mode_update
     mode: normal
     session: demo
+  - action: session_update
+    current: demo
+    sessions:
+      - demo
+      - work
+    resurrectable:
+      - old-work
