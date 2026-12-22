@@ -899,6 +899,64 @@ mod tests {
         assert!(state.selected.is_some());
     }
 
+    fn two_sessions() -> State {
+        use std::time::Duration;
+        let mut state = State {
+            sessions: vec![
+                Session {
+                    name: "here".into(),
+                    kind: Kind::Running,
+                    current: true,
+                    clients: 1,
+                    panes: 1,
+                    age: Duration::from_secs(1),
+                },
+                Session {
+                    name: "other".into(),
+                    kind: Kind::Running,
+                    current: false,
+                    clients: 1,
+                    panes: 1,
+                    age: Duration::from_secs(2),
+                },
+            ],
+            ..State::default()
+        };
+        state.sync();
+        state
+    }
+
+    #[test]
+    fn tab_completes_the_query_while_find_is_open() {
+        let mut state = two_sessions();
+        assert!(state.finding);
+        assert!(state.list_key(&key_with(BareKey::Tab, &[])));
+        assert_eq!(state.query.text(), "other");
+    }
+
+    #[test]
+    fn shift_tab_moves_back_while_find_is_open() {
+        let mut state = two_sessions();
+        state.selected = Some(1);
+        assert!(state.list_key(&key_with(BareKey::Tab, &[KeyModifier::Shift])));
+        assert_eq!(state.selected, Some(0));
+        assert!(state.list_key(&key_with(BareKey::Tab, &[KeyModifier::Shift])));
+        assert_eq!(state.selected, Some(1));
+    }
+
+    #[test]
+    fn tab_and_shift_tab_cycle_after_find_closes() {
+        let mut state = two_sessions();
+        state.finding = false;
+        state.selected = Some(0);
+        assert!(state.list_key(&key_with(BareKey::Tab, &[])));
+        assert_eq!(state.selected, Some(1));
+        assert!(state.list_key(&key_with(BareKey::Tab, &[])));
+        assert_eq!(state.selected, Some(0));
+        assert!(state.list_key(&key_with(BareKey::Tab, &[KeyModifier::Shift])));
+        assert_eq!(state.selected, Some(1));
+    }
+
     #[test]
     fn leaving_find_returns_the_title_to_the_plugin_name() {
         let mut state = State::default();
