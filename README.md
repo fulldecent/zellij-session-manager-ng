@@ -8,6 +8,10 @@ A window for the sessions on this machine. Attach to a running session, resurrec
 
 This is a [Zellij](https://zellij.dev/) plugin and supports Zellij 0.46 or newer.
 
+## Upstream
+
+This plugin compiles against `zellij-tile` 0.46.1. The stock session manager it follows is Zellij 0.46.1, commit [`af1cb35679f933382fd846325babe1a080508c5c`](https://github.com/zellij-org/zellij/commit/af1cb35679f933382fd846325babe1a080508c5c), at [`default-plugins/session-manager`](https://github.com/zellij-org/zellij/tree/v0.46.1/default-plugins/session-manager). Current released Zellij is 0.46.1. Unreleased `main` is [`d4dbd0aa3d5de689b466cd35e05f78411162cee0`](https://github.com/zellij-org/zellij/commit/d4dbd0aa3d5de689b466cd35e05f78411162cee0).
+
 ## Try it out
 
 1. Select the latest wasm release and install to your plugins folder:
@@ -59,21 +63,22 @@ The field is `Find:`. `/` enters it when it does not already have the keys. The 
 
 The list is the running sessions, current session first, then saved sessions that can be resurrected. A running row shows clients and tabs. The current row says current. A saved row says exited and how long ago it was created.
 
-| Key   | Action                                                                  |
-| ----- | ----------------------------------------------------------------------- |
-| ENTER | Attach, resurrect, or open New for a name with no session               |
-| ↑ ↓   | Move the selection                                                      |
-| TAB   | Fill `Find:` with the selected name, while Find is open                 |
-| ESC   | Clear Find, leave Find, or close the window                             |
-| /     | Open Find again                                                         |
-| N     | Open New for the typed name, after Find is closed                       |
-| R     | Rename the current session, after Find is closed                        |
-| DEL   | Kill the selected running session, or delete the selected saved session |
-| X     | Disconnect other clients from the current session                       |
-| A     | Save the current session so it can be resurrected                       |
-| ^A    | The same save, while Find is closed                                     |
-| D     | Ask to kill every other running session                                 |
-| ^D    | The same question                                                       |
+| Key       | Action                                                                                      |
+| --------- | ------------------------------------------------------------------------------------------- |
+| ENTER     | Attach, resurrect, or open New for a name with no session                                   |
+| ↑ ↓       | Move the selection                                                                          |
+| TAB       | Fill `Find:` with the selected name, while Find is open. After Find is closed, next session |
+| SHIFT TAB | Move to the previous session                                                                |
+| ESC       | Clear Find, leave Find, or close the window                                                 |
+| /         | Open Find again                                                                             |
+| N         | Open New for the typed name, after Find is closed                                           |
+| R         | Rename the current session, after Find is closed                                            |
+| DEL       | Kill the selected running session, or delete the selected saved session                     |
+| X         | Disconnect other clients from the current session                                           |
+| A         | Save the current session so it can be resurrected                                           |
+| ^A        | The same save, while Find is closed                                                         |
+| D         | Ask to kill every other running session                                                     |
+| ^D        | The same question                                                                           |
 
 A typed letter goes into `Find:` while that field has the keys, so `N`, `R`, `X`, `A`, and `D` are not drawn then.
 
@@ -251,7 +256,7 @@ Out of scope:
 
 1. A popup plugin puts its breadcrumb in the window title. A find mode is `Sessions > Find`. The field is `Find:`. `/` enters it. Key names are `ENTER`, `ESC`, `TAB`, and `DEL`. These rules are in Zellij Style Guide Next Generation, taken from [zellij-status-bar-ng 1.1.1](https://github.com/fulldecent/zellij-status-bar-ng), [zellij-compact-bar-ng 0.2.1](https://github.com/fulldecent/zellij-compact-bar-ng), and [zellij-tab-bar-ng 0.2.1](https://github.com/fulldecent/zellij-tab-bar-ng).
 1. This project is built based on [best practices documented in zellij-plugin-template](https://github.com/fulldecent/zellij-plugin-template), release 0.5.0.
-1. Session list, attach, resurrect, rename, kill, and save follow the built-in session manager in Zellij 0.45.1. The source is [`default-plugins/session-manager` at v0.45.1](https://github.com/zellij-org/zellij/tree/v0.45.1/default-plugins/session-manager). This window is the single-screen form of that plugin.
+1. Session list, attach, resurrect, rename, kill, and save follow the built-in session manager in Zellij 0.46.1. The source is [`default-plugins/session-manager` at v0.46.1](https://github.com/zellij-org/zellij/tree/v0.46.1/default-plugins/session-manager). This window is the single-screen form of that plugin.
 1. We use a workaround so that rustup works without replacing your system Rust programs ([issue](https://github.com/rust-lang/rustup/issues/5025#issuecomment-6869331794)).
 1. Render snapshots follow [Zellij Plugin Snapshot](https://github.com/fulldecent/zellij-plugin-snapshot) 0.2.2.
 1. This project is released under the [MIT license](./LICENSE.md).

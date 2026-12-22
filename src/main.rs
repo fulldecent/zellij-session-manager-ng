@@ -214,6 +214,11 @@ impl State {
                 self.move_selection(1);
                 return true;
             }
+            if key.has_only_modifiers(&[KeyModifier::Shift]) && matches!(key.bare_key, BareKey::Tab)
+            {
+                self.move_selection(-1);
+                return true;
+            }
             return match self.query.handle(key) {
                 Edit::Changed => {
                     self.selected = None;
@@ -235,6 +240,10 @@ impl State {
             };
         }
         if !key.has_no_modifiers() {
+            if key.has_only_modifiers(&[KeyModifier::Shift]) && matches!(key.bare_key, BareKey::Tab)
+            {
+                return self.move_selection(-1);
+            }
             if key.has_only_modifiers(&[KeyModifier::Ctrl]) {
                 match key.bare_key {
                     BareKey::Char('a') => {
@@ -253,6 +262,7 @@ impl State {
         match key.bare_key {
             BareKey::Up => self.move_selection(-1),
             BareKey::Down => self.move_selection(1),
+            BareKey::Tab => self.move_selection(1),
             BareKey::Char('/') => {
                 self.finding = true;
                 true
@@ -887,6 +897,64 @@ mod tests {
         state.complete_query();
         assert_eq!(state.query.text(), "other");
         assert!(state.selected.is_some());
+    }
+
+    fn two_sessions() -> State {
+        use std::time::Duration;
+        let mut state = State {
+            sessions: vec![
+                Session {
+                    name: "here".into(),
+                    kind: Kind::Running,
+                    current: true,
+                    clients: 1,
+                    panes: 1,
+                    age: Duration::from_secs(1),
+                },
+                Session {
+                    name: "other".into(),
+                    kind: Kind::Running,
+                    current: false,
+                    clients: 1,
+                    panes: 1,
+                    age: Duration::from_secs(2),
+                },
+            ],
+            ..State::default()
+        };
+        state.sync();
+        state
+    }
+
+    #[test]
+    fn tab_completes_the_query_while_find_is_open() {
+        let mut state = two_sessions();
+        assert!(state.finding);
+        assert!(state.list_key(&key_with(BareKey::Tab, &[])));
+        assert_eq!(state.query.text(), "other");
+    }
+
+    #[test]
+    fn shift_tab_moves_back_while_find_is_open() {
+        let mut state = two_sessions();
+        state.selected = Some(1);
+        assert!(state.list_key(&key_with(BareKey::Tab, &[KeyModifier::Shift])));
+        assert_eq!(state.selected, Some(0));
+        assert!(state.list_key(&key_with(BareKey::Tab, &[KeyModifier::Shift])));
+        assert_eq!(state.selected, Some(1));
+    }
+
+    #[test]
+    fn tab_and_shift_tab_cycle_after_find_closes() {
+        let mut state = two_sessions();
+        state.finding = false;
+        state.selected = Some(0);
+        assert!(state.list_key(&key_with(BareKey::Tab, &[])));
+        assert_eq!(state.selected, Some(1));
+        assert!(state.list_key(&key_with(BareKey::Tab, &[])));
+        assert_eq!(state.selected, Some(0));
+        assert!(state.list_key(&key_with(BareKey::Tab, &[KeyModifier::Shift])));
+        assert_eq!(state.selected, Some(1));
     }
 
     #[test]
