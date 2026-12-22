@@ -256,7 +256,7 @@ Out of scope:
 
 1. A popup plugin puts its breadcrumb in the window title. A find mode is `Sessions > Find`. The field is `Find:`. `/` enters it. Key names are `ENTER`, `ESC`, `TAB`, and `DEL`. These rules are in Zellij Style Guide Next Generation, taken from [zellij-status-bar-ng 1.1.1](https://github.com/fulldecent/zellij-status-bar-ng), [zellij-compact-bar-ng 0.2.1](https://github.com/fulldecent/zellij-compact-bar-ng), and [zellij-tab-bar-ng 0.2.1](https://github.com/fulldecent/zellij-tab-bar-ng).
 1. This project is built based on [best practices documented in zellij-plugin-template](https://github.com/fulldecent/zellij-plugin-template), release 0.5.0.
-1. Session list, attach, resurrect, rename, kill, and save follow the built-in session manager in Zellij 0.45.1. The source is [`default-plugins/session-manager` at v0.45.1](https://github.com/zellij-org/zellij/tree/v0.45.1/default-plugins/session-manager). This window is the single-screen form of that plugin.
+1. Session list, attach, resurrect, rename, kill, and save follow the built-in session manager in Zellij 0.46.1. The source is [`default-plugins/session-manager` at v0.46.1](https://github.com/zellij-org/zellij/tree/v0.46.1/default-plugins/session-manager). This window is the single-screen form of that plugin.
 1. We use a workaround so that rustup works without replacing your system Rust programs ([issue](https://github.com/rust-lang/rustup/issues/5025#issuecomment-6869331794)).
 1. Render snapshots follow [Zellij Plugin Snapshot](https://github.com/fulldecent/zellij-plugin-snapshot) 0.2.2.
 1. This project is released under the [MIT license](./LICENSE.md).
