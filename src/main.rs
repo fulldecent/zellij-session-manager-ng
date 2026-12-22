@@ -214,6 +214,11 @@ impl State {
                 self.move_selection(1);
                 return true;
             }
+            if key.has_only_modifiers(&[KeyModifier::Shift]) && matches!(key.bare_key, BareKey::Tab)
+            {
+                self.move_selection(-1);
+                return true;
+            }
             return match self.query.handle(key) {
                 Edit::Changed => {
                     self.selected = None;
@@ -235,6 +240,10 @@ impl State {
             };
         }
         if !key.has_no_modifiers() {
+            if key.has_only_modifiers(&[KeyModifier::Shift]) && matches!(key.bare_key, BareKey::Tab)
+            {
+                return self.move_selection(-1);
+            }
             if key.has_only_modifiers(&[KeyModifier::Ctrl]) {
                 match key.bare_key {
                     BareKey::Char('a') => {
@@ -253,6 +262,7 @@ impl State {
         match key.bare_key {
             BareKey::Up => self.move_selection(-1),
             BareKey::Down => self.move_selection(1),
+            BareKey::Tab => self.move_selection(1),
             BareKey::Char('/') => {
                 self.finding = true;
                 true
