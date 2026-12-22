@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.1.0](https://github.com/fulldecent/zellij-session-manager-ng/compare/v1.0.0...v1.1.0) (2026-12-22)
+
+
+### Features
+
+* cycle sessions with tab and shift-tab ([085fff7](https://github.com/fulldecent/zellij-session-manager-ng/commit/085fff76112785654b745f3ad1fc48223e095414))
+* cycle sessions with tab and shift-tab ([1a71f11](https://github.com/fulldecent/zellij-session-manager-ng/commit/1a71f11595d8cc0ddd97fd0b74e388179d0a1dbf))
+
 ## [1.0.0](https://github.com/fulldecent/zellij-session-manager-ng/compare/v0.1.0...v1.0.0) (2026-12-02)
 
 
