@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.1.2](https://github.com/fulldecent/zellij-session-manager-ng/compare/v1.1.1...v1.1.2) (2026-12-23)
+
+
+### Bug Fixes
+
+* treat a draft release as still unpublished ([91b55cf](https://github.com/fulldecent/zellij-session-manager-ng/commit/91b55cf22ebc4b9b6abbf2e3f4316035508703ca))
+* use a published release or the bootstrap tag as the scan baseline ([0697bbf](https://github.com/fulldecent/zellij-session-manager-ng/commit/0697bbf952dbf26f8f3d8bcdcedde090e3c84037))
+
 ## [1.1.1](https://github.com/fulldecent/zellij-session-manager-ng/compare/v1.1.0...v1.1.1) (2026-12-23)
 
 
