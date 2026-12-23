@@ -216,12 +216,12 @@ fn draw(pieces: &[Piece], labels: &[Option<&str>]) -> Vec<Drawn> {
                         drawn.push(Drawn {
                             text: " ".to_string(),
                             look: Look::Label,
-                            click: Some(*click),
+                            click: None,
                         });
                         drawn.push(Drawn {
                             text: " ".to_string(),
                             look: Look::Label,
-                            click: None,
+                            click: Some(*click),
                         });
                     } else {
                         drawn.push(Drawn {
