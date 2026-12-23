@@ -198,11 +198,24 @@ fn draw(pieces: &[Piece], labels: &[Option<&str>]) -> Vec<Drawn> {
                         click: Some(*click),
                     });
                 } else {
-                    drawn.push(Drawn {
-                        text: " ".to_string(),
-                        look: Look::Label,
-                        click: Some(*click),
-                    });
+                    if previous_key_only(pieces, labels, index) {
+                        drawn.push(Drawn {
+                            text: " ".to_string(),
+                            look: Look::Label,
+                            click: Some(*click),
+                        });
+                        drawn.push(Drawn {
+                            text: " ".to_string(),
+                            look: Look::Label,
+                            click: None,
+                        });
+                    } else {
+                        drawn.push(Drawn {
+                            text: " ".to_string(),
+                            look: Look::Label,
+                            click: Some(*click),
+                        });
+                    }
                     drawn.push(Drawn {
                         text: (*key).to_string(),
                         look: Look::Key,
@@ -216,6 +229,13 @@ fn draw(pieces: &[Piece], labels: &[Option<&str>]) -> Vec<Drawn> {
                 }
             }
             Piece::Choice { label, on, click } => {
+                if previous_key_only(pieces, labels, index) {
+                    drawn.push(Drawn {
+                        text: " ".to_string(),
+                        look: Look::Label,
+                        click: None,
+                    });
+                }
                 drawn.push(Drawn {
                     text: format!(" {label} "),
                     look: if *on { Look::ChoiceOn } else { Look::ChoiceOff },
@@ -227,17 +247,20 @@ fn draw(pieces: &[Piece], labels: &[Option<&str>]) -> Vec<Drawn> {
     drawn
 }
 
-fn key_only_gap(pieces: &[Piece], labels: &[Option<&str>], index: usize) -> String {
-    let previous_key_only = match pieces.get(index.wrapping_sub(1)) {
-        Some(Piece::Key { .. }) => labels
+fn previous_key_only(pieces: &[Piece], labels: &[Option<&str>], index: usize) -> bool {
+    match pieces.get(index.wrapping_sub(1)) {
+        Some(Piece::Key { .. }) if index > 0 => labels
             .get(index - 1)
             .copied()
             .flatten()
             .unwrap_or("")
             .is_empty(),
         _ => false,
-    };
-    if previous_key_only {
+    }
+}
+
+fn key_only_gap(pieces: &[Piece], labels: &[Option<&str>], index: usize) -> String {
+    if previous_key_only(pieces, labels, index) {
         "  ".to_string()
     } else {
         " ".to_string()
@@ -468,6 +491,22 @@ mod tests {
         ];
         let (idle, hits) = paint_row(&pieces, 20, &Chrome::default(), None);
         assert_eq!(visible(&idle).trim_end(), "↑  ↓");
+        let mixed = [
+            Piece::Key {
+                key: "↑",
+                label: "",
+                short: "",
+                click: Click::Up,
+            },
+            Piece::Key {
+                key: "↓",
+                label: "Down",
+                short: "Down",
+                click: Click::Down,
+            },
+        ];
+        let (mixed_ansi, _) = paint_row(&mixed, 20, &Chrome::default(), None);
+        assert_eq!(visible(&mixed_ansi).trim_end(), "↑  ↓ Down");
         assert_eq!(hit_at(&hits, 0), Some(Click::Up));
         assert_eq!(hit_at(&hits, 1), None);
         assert_eq!(hit_at(&hits, 2), None);
