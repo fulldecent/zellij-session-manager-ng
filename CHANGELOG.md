@@ -1,5 +1,15 @@
 # Changelog
 
+## [1.1.3](https://github.com/fulldecent/zellij-session-manager-ng/compare/v1.1.2...v1.1.3) (2026-12-23)
+
+
+### Bug Fixes
+
+* keep a labeled button continuous after an unnamed key ([12e0cb5](https://github.com/fulldecent/zellij-session-manager-ng/commit/12e0cb5619e07d5357ae12bbb520e1449580de55))
+* keep labels on a cut row when they still fit ([568fe57](https://github.com/fulldecent/zellij-session-manager-ng/commit/568fe57e231a167a6c1c0023b2295b52f5507a5f))
+* keep two spaces after an unnamed key ([4054e21](https://github.com/fulldecent/zellij-session-manager-ng/commit/4054e21f4b992a4b9ccacc4b1b46dc49e7be43d0))
+* paint the cut marker as ordinary text and space unnamed keys ([0f8f3c8](https://github.com/fulldecent/zellij-session-manager-ng/commit/0f8f3c8e3ca8241811ed07049aa44bc24eba8167))
+
 ## [1.1.2](https://github.com/fulldecent/zellij-session-manager-ng/compare/v1.1.1...v1.1.2) (2026-12-23)
 
 
