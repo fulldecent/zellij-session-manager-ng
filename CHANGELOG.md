@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.1](https://github.com/fulldecent/zellij-session-manager-ng/compare/v1.1.0...v1.1.1) (2026-12-23)
+
+
+### Bug Fixes
+
+* show the session list in the screenshot ([cc45664](https://github.com/fulldecent/zellij-session-manager-ng/commit/cc45664d0c6dfef6819ab9badc452ea97f012d5e))
+
 ## [1.1.0](https://github.com/fulldecent/zellij-session-manager-ng/compare/v1.0.0...v1.1.0) (2026-12-22)
 
 
