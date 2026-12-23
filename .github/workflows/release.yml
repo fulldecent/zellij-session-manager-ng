@@ -68,25 +68,36 @@ jobs:
           # merged after it keeps the older dates, so those commits sort behind
           # the stop point and the release pull request is never opened.
           merged_release=$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/pulls" --jq '
-            [.[] | select(.merged_at != null and (.title | test("release (?:[^ ]+ )?v?[0-9]+[.][0-9]+[.][0-9]+")))]
+            [.[] | select(.merged_at != null and any(.labels[]; .name == "autorelease: pending" or .name == "autorelease: tagged"))]
             | length')
           if [ "$merged_release" != "0" ]; then
             echo "This commit merged a release pull request."
             exit 0
           fi
-          open_release=$(gh pr list --repo "$GITHUB_REPOSITORY" --state open --json title --jq '
-            [.[] | select(.title | test("release (?:[^ ]+ )?v?[0-9]+[.][0-9]+[.][0-9]+"))]
-            | length')
+          open_release=$(gh pr list --repo "$GITHUB_REPOSITORY" --state open --label "autorelease: pending" --limit 100 --json number --jq 'length')
           if [ "$open_release" != "0" ]; then
             echo "A release pull request is open."
             exit 0
           fi
-          tag=$(gh release view --repo "$GITHUB_REPOSITORY" --json tagName --jq .tagName 2>/dev/null || true)
-          if [ -z "$tag" ]; then
-            echo "No published release yet."
-            exit 0
+          release_err=$(mktemp)
+          if ! tag=$(gh release view --repo "$GITHUB_REPOSITORY" --json tagName --jq .tagName 2>"$release_err"); then
+            if grep -qiE 'release not found|HTTP 404' "$release_err"; then
+              echo "No published release yet."
+              exit 0
+            fi
+            echo "Could not look up the latest release."
+            cat "$release_err"
+            exit 1
           fi
-          skipped=$(git log --format=%s "$tag"..HEAD | grep -E '^(feat|fix|perf)(\([^)]+\))?!?:' || true)
+          if [ -z "$tag" ]; then
+            echo "Latest release lookup returned no tag."
+            exit 1
+          fi
+          if ! subjects=$(git log --format=%s "$tag"..HEAD); then
+            echo "Could not read commits since $tag."
+            exit 1
+          fi
+          skipped=$(printf '%s\n' "$subjects" | grep -E '^(feat|fix|perf)(\([^)]+\))?!?:' || true)
           if [ -n "$skipped" ]; then
             echo "Unreleased user-facing commits are on main, and release-please opened no release pull request."
             echo "$skipped"
