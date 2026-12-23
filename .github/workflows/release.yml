@@ -74,9 +74,14 @@ jobs:
             echo "This commit merged a release pull request."
             exit 0
           fi
-          open_release=$(gh pr list --repo "$GITHUB_REPOSITORY" --state open --label "autorelease: pending" --limit 100 --json number --jq 'length')
+          open_release=$(gh pr list --repo "$GITHUB_REPOSITORY" --base main --state open --label "autorelease: pending" --limit 100 --json number --jq 'length')
           if [ "$open_release" != "0" ]; then
             echo "A release pull request is open."
+            exit 0
+          fi
+          pending_release=$(gh pr list --repo "$GITHUB_REPOSITORY" --base main --state merged --label "autorelease: pending" --limit 100 --json number --jq 'length')
+          if [ "$pending_release" != "0" ]; then
+            echo "A merged release pull request is still pending publication."
             exit 0
           fi
           release_err=$(mktemp)
