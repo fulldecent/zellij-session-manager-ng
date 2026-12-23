@@ -91,28 +91,22 @@ fn fit(pieces: &[Piece], cols: usize) -> Vec<Drawn> {
     if pieces.is_empty() {
         return Vec::new();
     }
-    let mut labels = button_labels(pieces, false);
-    if let Some(drawn) = fitted(pieces, &labels, cols) {
+    if let Some(drawn) = fit_labeled(pieces, cols) {
         return drawn;
     }
-    if has_shorter_label(pieces) {
-        labels = button_labels(pieces, true);
-        if let Some(drawn) = fitted(pieces, &labels, cols) {
-            return drawn;
-        }
-    }
-    while let Some(slot) = labels.iter().rposition(|label| label.is_some()) {
-        labels[slot] = None;
-        if let Some(drawn) = fitted(pieces, &labels, cols) {
-            return drawn;
-        }
-    }
-    let dropped = vec![None; pieces.len()];
+    let mark = " ...";
+    let mark_width = UnicodeWidthStr::width(mark);
     for keep in (1..pieces.len()).rev() {
-        let mut next = draw(&pieces[..keep], &dropped[..keep]);
+        let prefix = &pieces[..keep];
+        let budget = cols.saturating_sub(mark_width);
+        let mut next = if let Some(drawn) = fit_labeled(prefix, budget) {
+            drawn
+        } else {
+            let dropped = vec![None; prefix.len()];
+            draw(prefix, &dropped)
+        };
         disarm_cut_tail(&mut next);
-        let mark = " ...";
-        if width(&next) + UnicodeWidthStr::width(mark) <= cols {
+        if width(&next) + mark_width <= cols {
             next.push(Drawn {
                 text: mark.to_string(),
                 look: Look::Cut,
@@ -126,6 +120,26 @@ fn fit(pieces: &[Piece], cols: usize) -> Vec<Drawn> {
         look: Look::Ellipsis,
         click: None,
     }]
+}
+
+fn fit_labeled(pieces: &[Piece], cols: usize) -> Option<Vec<Drawn>> {
+    let mut labels = button_labels(pieces, false);
+    if let Some(drawn) = fitted(pieces, &labels, cols) {
+        return Some(drawn);
+    }
+    if has_shorter_label(pieces) {
+        labels = button_labels(pieces, true);
+        if let Some(drawn) = fitted(pieces, &labels, cols) {
+            return Some(drawn);
+        }
+    }
+    while let Some(slot) = labels.iter().rposition(|label| label.is_some()) {
+        labels[slot] = None;
+        if let Some(drawn) = fitted(pieces, &labels, cols) {
+            return Some(drawn);
+        }
+    }
+    None
 }
 
 fn fitted(pieces: &[Piece], labels: &[Option<&str>], cols: usize) -> Option<Vec<Drawn>> {
@@ -532,5 +546,12 @@ mod tests {
         assert!(ansi.contains("\u{1b}[38;5;245;48;5;16m ..."));
         assert!(!ansi.contains("\u{1b}[38;5;166;48;5;16m..."));
         assert!(!text.contains("... ..."));
+    }
+
+    #[test]
+    fn a_cut_row_keeps_labels_that_still_fit() {
+        let (ansi, _) = paint_row(&finding_bar(), 18, &Chrome::default(), None);
+        let text = visible(&ansi);
+        assert_eq!(text.trim_end(), " ↑ Up  ↓  TAB ...");
     }
 }
